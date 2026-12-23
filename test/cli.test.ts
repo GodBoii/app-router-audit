@@ -186,6 +186,7 @@ describe("CLI", () => {
       rules: {},
       serverOnlyPackages: [],
       clientPackages: [],
+      envExampleFiles: [],
       ignoreEnvNames: [],
     });
 
