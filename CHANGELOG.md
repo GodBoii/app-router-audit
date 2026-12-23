@@ -4,6 +4,20 @@ All notable changes to this project will be documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.1] - 2026-12-23
+
+### Added
+
+- CLI value-taking options now accept equals-separated syntax (`--option=value`, e.g. `--format=json`, `-f=compact`, `-c=path`). Contributed by [@senarais](https://github.com/senarais) in [#44](https://github.com/MikeiasYuri/app-router-audit/pull/44).
+- Include `envExampleFiles: []` in the `--init` starter config so all config keys are discoverable (empty arrays keep the defaults). Contributed by [@zawarudo-coder](https://github.com/zawarudo-coder) in [#58](https://github.com/MikeiasYuri/app-router-audit/pull/58).
+- Document `compact` output and `--quiet` in `README.md`, and note `--option=value` syntax in CLI `--help`. Contributed by [@zawarudo-coder](https://github.com/zawarudo-coder) in [#57](https://github.com/MikeiasYuri/app-router-audit/pull/57).
+- Unit tests covering `formatPretty`, `formatJson`, `formatCompact`, `formatGitHub`, and `formatRulesList` output contracts in `test/formatters.test.ts`. Contributed by [@Sabdikay](https://github.com/Sabdikay) in [#43](https://github.com/MikeiasYuri/app-router-audit/pull/43).
+
+### Fixed
+
+- Recognize `.mts`, `.cts`, `.mjs`, and `.cjs` route files in `buildRoutes()` using `path.posix.parse()`, while keeping dotted filenames such as `page.test.mjs` out of the route map. Contributed by [@Smit2192](https://github.com/Smit2192) in [#56](https://github.com/MikeiasYuri/app-router-audit/pull/56).
+- Track `isDefault: true` on `ExportInfo` for all default export forms (including named default functions and classes) while preserving the exported name. Contributed by [@Nurik0016](https://github.com/Nurik0016) in [#37](https://github.com/MikeiasYuri/app-router-audit/pull/37).
+
 ## [0.4.0] - 2026-12-22
 
 ### Added
